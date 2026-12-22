@@ -1,0 +1,11 @@
+# Release firmware image is intentionally shipped; do not commit raw dumps/traces.
+*.bin
+!fc1307_patched_ata_90fix.bin
+*.rom
+*.hex
+flashreads/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
