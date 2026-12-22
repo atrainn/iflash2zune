@@ -1,5 +1,4 @@
 # iflash2zune
-<img width="465" height="430" alt="image" src="https://github.com/user-attachments/assets/b2dc6c66-b8e0-431d-a64e-54db92121a5e" />
 
 Firmware patch & tooling to make `FC1307A` microSD-to-ZIF adapters (generic
 dual-TF / `iFlash85` boards) work in the **Microsoft Zune 120. It should also work in the Zune 30 but I haven't tested one yet.**.
