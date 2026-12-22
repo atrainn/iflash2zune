@@ -4,7 +4,7 @@ Firmware patch & tooling to make `FC1307A` microSD-to-ZIF adapters (generic
 dual-TF / `iFlash85` boards) work in the **Microsoft Zune 120. It should also work in the Zune 30 but I haven't tested one yet.**.
 
 **Status: verified working on Zune 120 hardware.** With
-`fc1307_patched_ata_90fix.bin` and a preformatted microSD card, EBoot passes
+`fc1307_patched_ata_90fix.bin` and a microSD card, EBoot passes
 disk initialization, leaves the Error 5 screen, reaches recovery
 (“Connect to your PC”), and the Zune can be restored from a PC using local
 firmware hosting.
@@ -81,9 +81,27 @@ Any 3.3 V, 25-series SPI NOR programmer with 4 Mbit support should work. Example
 Do not use a 1.8 V programmer/adapter or drive the SPI lines at 5 V; the
 `BY25D40ESOIG` is a 3.3 V part.
 
-### 2. Prepare the microSD card
+### 2. Install and boot the Zune
 
-EBoot expects the Zune MBR + two FAT32 partitions; preformatting skips the
+1. Put the microSD card in **TF1**.
+2. Use the original orange Zune ZIF fle, with the
+   adapter insulated from the metal cage. See photo below for correct orientation.
+3. Boot the Zune 120. Error 5 should no longer appear; it should reach
+   **“Connect to your PC”** recovery.
+
+   <img width="360" alt="image" src="https://github.com/user-attachments/assets/9a9bc676-2073-4eef-a3e7-3a361785f3ea" />
+
+
+### 3. Restore firmware from a PC
+
+- Follow the normal Zune restoration steps with the Zune community servers.
+
+---
+
+## Optional: Prepare the microSD card
+
+Further testing showed that preformatting the card is **not required** — the
+Zune works with the card as-is. This step is optional: preformatting skips the
 fragile FormatHardDrive path and lets EBoot go straight to recovery.
 
 With the card in a USB reader, open **Admin PowerShell** in the repository
@@ -100,21 +118,6 @@ type `0x0B`.
 
 Back up any card data first — this rewrites the MBR/filesystem metadata. Do not
 let Windows “Initialize/Format” the card afterward.
-
-### 3. Install and boot the Zune
-
-1. Put the prepared card in **TF1**.
-2. Use the original orange Zune ZIF fle, with the
-   adapter insulated from the metal cage. See photo below for correct orientation.
-3. Boot the Zune 120. Error 5 should no longer appear; it should reach
-   **“Connect to your PC”** recovery.
-
-   <img width="360" alt="image" src="https://github.com/user-attachments/assets/9a9bc676-2073-4eef-a3e7-3a361785f3ea" />
-
-
-### 4. Restore firmware from a PC
-
-- Follow the normal Zune restoration steps with the Zune community servers.
 
 ---
 
@@ -136,8 +139,8 @@ let Windows “Initialize/Format” the card afterward.
 ## Repository contents
 
 - `fc1307_patched_ata_90fix.bin` — ready-to-flash 512 KiB firmware image.
-- `tools/prepare_zune_card.py` — writes the Zune-compatible MBR + FAT32 card
-  layout (Windows/Linux; destructive to existing card metadata).
+- `tools/prepare_zune_card.py` — optional: writes the Zune-compatible MBR +
+  FAT32 card layout (Windows/Linux; destructive to existing card metadata).
 - `README.md` — these instructions.
 
 ---
