@@ -84,7 +84,7 @@ Do not use a 1.8 V programmer/adapter or drive the SPI lines at 5 V; the
 ### 2. Install and boot the Zune
 
 1. Put the microSD card in **TF1**.
-2. Use the original orange Zune ZIF fle, with the
+2. Use the original orange Zune ZIF flex, with the
    adapter insulated from the metal cage. See photo below for correct orientation.
 3. Boot the Zune 120. Error 5 should no longer appear; it should reach
    **“Connect to your PC”** recovery.
