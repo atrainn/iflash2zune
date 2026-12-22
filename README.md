@@ -9,7 +9,7 @@ disk initialization, leaves the Error 5 screen, reaches recovery
 (“Connect to your PC”), and the Zune can be restored from a PC using local
 firmware hosting.
 
-PLEASE READ ALL OF THE INSTRUCTIONS. YOU MUST FORMAT YOUR SD CARD TO THE PROPER FILE STRUCTURE TO PROPERLY RESTORE THE ZUNE
+PLEASE READ ALL OF THE INSTRUCTIONS.
 
 ---
 
